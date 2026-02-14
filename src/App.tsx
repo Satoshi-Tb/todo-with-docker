@@ -42,29 +42,64 @@ function App() {
   };
 
   return (
-    <>
-      <h1>TODOアプリ</h1>
-      <div>
-        {todos.map((todo) => (
-          <div key={todo.id}>
-            <span className={`mr-2 ${todo.completed ? "line-through" : ""}`}>
-              {todo.title}
-            </span>
-            <input
-              type="checkbox"
-              checked={todo.completed}
-              onChange={() => handleTodoComplete(todo.id)}
-            />
+    <main className="min-h-screen bg-slate-100 px-4 py-10">
+      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-lg">
+        <h1 className="mb-6 text-center text-3xl font-bold text-slate-900">
+          TODOアプリ
+        </h1>
+
+        <div className="mb-6 flex gap-2">
+          <input
+            type="text"
+            value={title}
+            placeholder="新しいタスクを追加"
+            onChange={handleNewTodoTitleChange}
+            className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+          />
+          <button
+            onClick={handleAddTodoClick}
+            className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white hover:bg-blue-700"
+          >
+            追加
+          </button>
+        </div>
+
+        {todos.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
+            <p className="font-medium text-slate-700">タスクがありません</p>
+            <p className="text-sm text-slate-500">新しいタスクを追加してください</p>
           </div>
-        ))}
-        <input
-          type="text"
-          placeholder="新しいタスクを追加"
-          onChange={handleNewTodoTitleChange}
-        />
-        <button onClick={handleAddTodoClick}>追加</button>
+        ) : (
+          <ul className="space-y-3">
+            {todos.map((todo) => (
+              <li
+                key={todo.id}
+                className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3"
+              >
+                <span
+                  className={`mr-2 text-slate-800 ${todo.completed ? "line-through text-slate-400" : ""}`}
+                >
+                  {todo.title}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={todo.completed}
+                  onChange={() => handleTodoComplete(todo.id)}
+                  className="h-5 w-5 cursor-pointer accent-blue-600"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {todos.length > 0 && (
+          <p className="mt-6 text-right text-sm text-slate-600">
+            完了済み: {todos.filter((todo) => todo.completed).length} /{" "}
+            {todos.length}
+          </p>
+        )}
       </div>
-    </>
+    </main>
   );
 }
 
