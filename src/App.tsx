@@ -19,11 +19,11 @@ function App() {
     { id: 3, title: "タスク3", completed: false },
   ]);
 
-  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleNewTodoTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
   };
 
-  const handleClick = () => {
+  const handleAddTodoClick = () => {
     if (title.trim() === "") return;
     const newTodo = {
       id: getMaxId(todos) + 1,
@@ -34,21 +34,36 @@ function App() {
     setTitle("");
   };
 
+  const handleTodoComplete = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    id: number,
+  ) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    );
+  };
+
   return (
     <>
       <div>
         {todos.map((todo) => (
           <div key={todo.id}>
             {todo.title} {todo.completed ? "完了" : "未完了"}
-            <input type="checkbox" checked={todo.completed} readOnly />
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={(e) => handleTodoComplete(e, todo.id)}
+            />
           </div>
         ))}
         <input
           type="text"
           placeholder="新しいタスクを追加"
-          onChange={handleOnChange}
+          onChange={handleNewTodoTitleChange}
         />
-        <button onClick={handleClick}>追加</button>
+        <button onClick={handleAddTodoClick}>追加</button>
       </div>
     </>
   );
