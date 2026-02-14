@@ -34,10 +34,7 @@ function App() {
     setTitle("");
   };
 
-  const handleTodoComplete = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    id: number,
-  ) => {
+  const handleTodoComplete = (id: number) => {
     setTodos(
       todos.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo,
@@ -50,11 +47,13 @@ function App() {
       <div>
         {todos.map((todo) => (
           <div key={todo.id}>
-            {todo.title} {todo.completed ? "完了" : "未完了"}
+            <span className={`todo-title${todo.completed ? " completed" : ""}`}>
+              {todo.title}
+            </span>
             <input
               type="checkbox"
               checked={todo.completed}
-              onChange={(e) => handleTodoComplete(e, todo.id)}
+              onChange={() => handleTodoComplete(todo.id)}
             />
           </div>
         ))}
