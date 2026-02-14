@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./App.css";
 
 type Todo = {
   id: number;
@@ -47,7 +46,7 @@ function App() {
       <div>
         {todos.map((todo) => (
           <div key={todo.id}>
-            <span className={`todo-title${todo.completed ? " completed" : ""}`}>
+            <span className={`mr-2 ${todo.completed ? "line-through" : ""}`}>
               {todo.title}
             </span>
             <input

@@ -41,10 +41,3 @@
   color: #888;
 }
 
-.todo-title {
-  margin-right: 0.5rem;
-}
-
-.todo-title.completed {
-  text-decoration: line-through;
-}
