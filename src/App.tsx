@@ -1,35 +1,57 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
+
+type Todo = {
+  id: number;
+  title: string;
+  completed: boolean;
+};
+
+const getMaxId = (todos: Todo[]) => {
+  return todos.length > 0 ? Math.max(...todos.map((todo) => todo.id)) : 0;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [title, setTitle] = useState("");
+  const [todos, setTodos] = useState([
+    { id: 1, title: "タスク1", completed: false },
+    { id: 2, title: "タスク2", completed: true },
+    { id: 3, title: "タスク3", completed: false },
+  ]);
+
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTitle(e.target.value);
+  };
+
+  const handleClick = () => {
+    if (title.trim() === "") return;
+    const newTodo = {
+      id: getMaxId(todos) + 1,
+      title,
+      completed: false,
+    };
+    setTodos([...todos, newTodo]);
+    setTitle("");
+  };
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        {todos.map((todo) => (
+          <div key={todo.id}>
+            {todo.title} {todo.completed ? "完了" : "未完了"}
+            <input type="checkbox" checked={todo.completed} readOnly />
+          </div>
+        ))}
+        <input
+          type="text"
+          placeholder="新しいタスクを追加"
+          onChange={handleOnChange}
+        />
+        <button onClick={handleClick}>追加</button>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
