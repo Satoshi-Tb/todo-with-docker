@@ -13,11 +13,7 @@ const getMaxId = (todos: Todo[]) => {
   return todos.length > 0 ? Math.max(...todos.map((todo) => todo.id)) : 0;
 };
 
-const todos: Todo[] = [
-  { id: 1, title: "タスク1", completed: false },
-  { id: 2, title: "タスク2", completed: true },
-  { id: 3, title: "タスク3", completed: false },
-];
+const todos: Todo[] = [];
 
 app.get("/", (c) => {
   return c.text("Hello Hono!");
