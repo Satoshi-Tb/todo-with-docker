@@ -47,6 +47,11 @@ app.patch("/todos/:id", async (c) => {
   if (!todo) {
     return c.notFound();
   }
+
+  if (typeof completed !== "boolean") {
+    return c.json({ message: "completed must be boolean" }, 400);
+  }
+
   todo.completed = completed;
   return c.json(todo);
 });
