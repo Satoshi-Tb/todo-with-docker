@@ -1,10 +1,5 @@
 import { useState } from "react";
-
-type Todo = {
-  id: number;
-  title: string;
-  completed: boolean;
-};
+import type { Todo } from "./types";
 
 const getMaxId = (todos: Todo[]) => {
   return todos.length > 0 ? Math.max(...todos.map((todo) => todo.id)) : 0;
@@ -67,7 +62,9 @@ function App() {
         {todos.length === 0 ? (
           <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
             <p className="font-medium text-slate-700">タスクがありません</p>
-            <p className="text-sm text-slate-500">新しいタスクを追加してください</p>
+            <p className="text-sm text-slate-500">
+              新しいタスクを追加してください
+            </p>
           </div>
         ) : (
           <ul className="space-y-3">
