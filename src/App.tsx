@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Todo } from "./types";
 
-const getMaxId = (todos: Todo[]) => {
-  return todos.length > 0 ? Math.max(...todos.map((todo) => todo.id)) : 0;
-};
-
 function App() {
   const [title, setTitle] = useState("");
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -21,17 +17,27 @@ function App() {
     fetchData();
   }, []);
 
+  // 新しいTODOをサーバーに追加する関数
+  const createTodo = async (title: string) => {
+    const newTodo = (await fetch("http://localhost:3000/todos", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ title }),
+    }).then((res) => res.json())) as Todo;
+
+    return newTodo;
+  };
+
   const handleNewTodoTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
   };
 
-  const handleAddTodoClick = () => {
+  const handleAddTodoClick = async () => {
     if (title.trim() === "") return;
-    const newTodo = {
-      id: getMaxId(todos) + 1,
-      title,
-      completed: false,
-    };
+    const newTodo = await createTodo(title);
+    if (!newTodo) return;
     setTodos([...todos, newTodo]);
     setTitle("");
   };
