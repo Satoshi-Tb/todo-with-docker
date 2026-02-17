@@ -1,13 +1,16 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
-
-const app = new Hono();
+import { cors } from "hono/cors";
 
 type Todo = {
   id: number;
   title: string;
   completed: boolean;
 };
+
+const app = new Hono();
+
+app.use(cors({ origin: "*" }));
 
 const getMaxId = (todos: Todo[]) => {
   return todos.length > 0 ? Math.max(...todos.map((todo) => todo.id)) : 0;
