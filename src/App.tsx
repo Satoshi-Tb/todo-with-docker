@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Todo } from "./types";
 
 const getMaxId = (todos: Todo[]) => {
@@ -7,11 +7,19 @@ const getMaxId = (todos: Todo[]) => {
 
 function App() {
   const [title, setTitle] = useState("");
-  const [todos, setTodos] = useState([
-    { id: 1, title: "タスク1", completed: false },
-    { id: 2, title: "タスク2", completed: true },
-    { id: 3, title: "タスク3", completed: false },
-  ]);
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  useEffect(() => {
+    // サーバーからTODOリストを取得する
+    const fetchData = async () => {
+      const data = (await fetch("http://localhost:3000/todos").then((res) =>
+        res.json(),
+      )) as Todo[];
+
+      setTodos(data);
+    };
+    fetchData();
+  }, []);
 
   const handleNewTodoTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
