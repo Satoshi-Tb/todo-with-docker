@@ -30,6 +30,19 @@ function App() {
     return newTodo;
   };
 
+  // TODOの完了状態をサーバーに更新する関数
+  const updateTodo = async (id: number, completed: boolean) => {
+    const updatedTodo = (await fetch(`http://localhost:3000/todos/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ completed }),
+    }).then((res) => res.json())) as Todo;
+
+    return updatedTodo;
+  };
+
   const handleNewTodoTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value);
   };
@@ -42,10 +55,17 @@ function App() {
     setTitle("");
   };
 
-  const handleTodoComplete = (id: number) => {
+  const handleTodoComplete = async (id: number) => {
+    const target = todos.find((t) => t.id === id);
+    if (!target) return;
+
+    const newTodo = await updateTodo(id, !target.completed);
+    console.log(newTodo);
+    if (!newTodo) return;
+
     setTodos(
       todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+        todo.id === id ? { ...todo, completed: newTodo.completed } : todo,
       ),
     );
   };
